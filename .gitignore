@@ -1,0 +1,15 @@
+# Build outputs
+src-tauri/target/
+node_modules/
+dist/
+
+# Personal / revenue backup data (NEVER commit)
+SO_S1A_Backup.json
+**/SO_S1A_Backup.json
+*.json.tmp
+
+# OS & Python artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

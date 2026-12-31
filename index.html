@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sổ Doanh Thu S1a-HKD - Kế toán Hộ kinh doanh</title>
+  <!-- SEO Best Practices -->
+  <meta name="description" content="Ứng dụng quản lý doanh thu và thuế dành riêng cho Hộ kinh doanh cá thể Nhóm 1 theo Thông tư 152/2025/TT-BTC.">
+  <link rel="stylesheet" href="style.css?v=1.2">
+  <!-- Lucide Icons via CDN for modern premium icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-title-container">
+        <h1 class="app-title" id="app-heading-title">SỔ DOANH THU S1a-HKD</h1>
+      </div>
+      <span class="app-subtitle">Hộ kinh doanh / Cá nhân kinh doanh</span>
+      <div class="app-sync-status">
+        <span class="status-dot"></span>
+        Dữ liệu tự động lưu khi bạn thêm giao dịch
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="month-selector-header-container" id="month-selector-container">
+        <select id="header-month-select" style="display: none;"></select>
+        <button class="month-selector-header" id="header-month" title="Chọn tháng kê khai">
+          <i data-lucide="calendar" style="width: 16px; height: 16px;"></i>
+          <span id="month-display-header">Tháng 5/2026</span>
+          <i data-lucide="chevron-down" style="width: 14px; height: 14px; margin-left: 2px;"></i>
+        </button>
+        <div class="custom-dropdown-menu" id="custom-month-dropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Horizontal Month Selector Bar -->
+  <div class="month-tabs-bar">
+    <button class="month-nav-btn prev" id="month-nav-prev">◀</button>
+    <div class="month-tabs-scroll" id="month-tabs-scroll">
+      <button class="month-tab" data-month="01">Tháng 1</button>
+      <button class="month-tab" data-month="02">Tháng 2</button>
+      <button class="month-tab" data-month="03">Tháng 3</button>
+      <button class="month-tab" data-month="04">Tháng 4</button>
+      <button class="month-tab" data-month="05">Tháng 5</button>
+      <button class="month-tab" data-month="06">Tháng 6</button>
+      <button class="month-tab" data-month="07">Tháng 7</button>
+      <button class="month-tab" data-month="08">Tháng 8</button>
+      <button class="month-tab" data-month="09">Tháng 9</button>
+      <button class="month-tab" data-month="10">Tháng 10</button>
+      <button class="month-tab" data-month="11">Tháng 11</button>
+      <button class="month-tab" data-month="12">Tháng 12</button>
+    </div>
+    <button class="month-nav-btn next" id="month-nav-next">▶</button>
+  </div>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- TAB 1: DANH SÁCH (Ledger) -->
+    <section class="tab-view active" id="view-list">
+
+      <!-- Summary Card -->
+      <div class="summary-card">
+        <div class="summary-left">
+          <span class="summary-label">Tổng doanh thu</span>
+          <div class="summary-amount" id="summary-total">0 đ</div>
+          <span class="summary-count" id="summary-count">0 giao dịch</span>
+        </div>
+        <div class="summary-emoji" style="font-size: 2.6rem; line-height: 1; user-select: none;">💰</div>
+      </div>
+
+      <!-- Ledger section -->
+      <div class="section-title-bar">
+        <h2 class="section-title">Giao dịch trong kỳ</h2>
+        <span class="section-counter" id="list-counter">0</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="ledger-empty">
+        <div class="empty-icon-box">
+          <i data-lucide="bar-chart-2" style="width: 32px; height: 32px;"></i>
+        </div>
+        <h3 class="empty-title">Chưa có doanh thu</h3>
+        <p class="empty-subtitle">Nhấn <strong style="color: var(--primary);">+</strong> để thêm mới</p>
+      </div>
+
+      <!-- Ledger list -->
+      <div class="ledger-list" id="ledger-list-container">
+        <!-- Javascript renders items here -->
+      </div>
+    </section>
+
+    <!-- TAB 2: LỊCH THUẾ (Tax Calendar) -->
+    <section class="tab-view" id="view-calendar">
+      <!-- Group Info Card -->
+      <div class="group-badge-card">
+        <div class="group-header" style="flex-direction: column; align-items: flex-start; gap: 4px;">
+          <span class="group-title">NHÓM 1</span>
+          <span class="group-desc" style="font-size: 0.85rem; opacity: 0.85;">Doanh thu ≤ 1 tỷ/năm • Quy mô: NHÓM 1</span>
+        </div>
+        
+        <div class="group-grid">
+          <div class="group-cell">
+            <div class="cell-label">THUẾ</div>
+            <div class="cell-val" style="color: #4ade80;">GTGT: Miễn</div>
+            <div class="cell-val" style="color: #4ade80;">TNCN: Miễn</div>
+          </div>
+          <div class="group-cell">
+            <div class="cell-label">SỔ SÁCH</div>
+            <div class="cell-val">S1a-HKD</div>
+            <div class="cell-val" style="font-size: 0.75rem; opacity: 0.8; font-weight: normal;">Ghi chép đơn giản</div>
+          </div>
+          <div class="group-cell">
+            <div class="cell-label">HÓA ĐƠN</div>
+            <div class="cell-val" style="color: #f59e0b;">Không bắt buộc</div>
+          </div>
+          <div class="group-cell">
+            <div class="cell-label">KÊ KHAI</div>
+            <div class="cell-val" style="color: #60a5fa;">1 lần/năm</div>
+            <div class="cell-val" style="font-size: 0.75rem; opacity: 0.8; font-weight: normal; color: #60a5fa;">Hạn: 31/1 năm sau</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filing Milestones -->
+      <div class="section-title-bar">
+        <h2 class="section-title">Lịch nộp tờ khai Nhóm 1</h2>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+        HKD đã hoạt động từ trước – kê khai 1 lần/năm, hạn 31/1 năm sau
+      </p>
+
+      <!-- Calendar Cards -->
+      <div class="tax-milestone-card">
+        <div class="milestone-date-box" style="border: 1px solid var(--success); background-color: white;">
+          <span class="date-day" style="color: var(--success); font-family: var(--font-title); font-weight: 700;">31</span>
+          <span class="date-month" style="color: var(--success); font-weight: 700; font-size: 0.6rem;">01/2027</span>
+        </div>
+        <div class="milestone-info">
+          <h3 class="milestone-title">Kê khai DT cả năm 2026</h3>
+          <p class="milestone-desc">Khai tổng doanh thu từ 01/01-31/12/2026. HKD đang hoạt động chỉ cần 1 lần kê khai mỗi năm. Hạn: 31/1/2027.</p>
+          <span class="milestone-badge" id="deadline-counter-badge" style="background-color: var(--success-light); color: var(--success); border-radius: var(--radius-sm); font-size: 0.75rem;">📅 Còn 256 ngày</span>
+        </div>
+      </div>
+
+      <div class="tax-milestone-card">
+        <div class="milestone-date-box" style="background-color: var(--secondary-light); color: var(--secondary); border: 1px solid var(--border-color);">
+          <i data-lucide="calendar" style="width: 22px; height: 22px; color: var(--secondary);"></i>
+        </div>
+        <div class="milestone-info">
+          <h3 class="milestone-title">Hạn 31/1 năm sau</h3>
+          <p class="milestone-desc">Kê khai DT cả năm<br>(01/01 - 31/12)</p>
+        </div>
+      </div>
+
+      <!-- Suggested Forms -->
+      <div class="suggestion-box">
+        <h3 class="section-title" style="font-size: 0.85rem; margin-bottom: 8px;">MẪU KÊ KHAI GỢI Ý</h3>
+        <div class="suggestion-list">
+          <div class="suggestion-item">
+            <span class="form-code-badge">01/CNKD</span>
+            <div>
+              <h4 class="suggestion-title">Tờ khai thuế GTGT & TNCN</h4>
+              <p class="suggestion-desc">Tờ khai doanh thu tính thuế đối với cá nhân kinh doanh nộp theo Thông tư 152/2025/TT-BTC.</p>
+            </div>
+          </div>
+          <div class="suggestion-item">
+            <span class="form-code-badge">01-1/CNKD</span>
+            <div>
+              <h4 class="suggestion-title">Phụ lục bảng kê doanh thu</h4>
+              <p class="suggestion-desc">Chi tiết doanh thu theo từng nhóm mặt hàng, dịch vụ kinh doanh.</p>
+            </div>
+          </div>
+          <div class="suggestion-item">
+            <span class="form-code-badge">S1a-HKD</span>
+            <div>
+              <h4 class="suggestion-title">Sổ doanh thu hằng ngày</h4>
+              <p class="suggestion-desc">Ghi chép hằng ngày (trong ứng dụng này). Là cơ sở để lập tờ khai cuối kỳ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reminders text -->
+      <div class="reminder-creator">
+        <h3 class="section-title" style="font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="bell" style="width: 16px; height: 16px; color: var(--primary);"></i>
+          TẠO THÔNG BÁO NHẮC THUẾ
+        </h3>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Tạo nội dung nhắc nộp thuế để gửi qua Zalo / tin nhắn</p>
+        <div class="reminder-content-box" id="reminder-text">
+          <!-- JS fills this template -->
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 12px;">
+          <button class="btn-secondary" id="btn-create-reminder" style="background-color: var(--secondary); color: white; margin-top: 0; width: 100%;">
+            <i data-lucide="bell" style="width: 16px; height: 16px;"></i>
+            Tạo thông báo
+          </button>
+          <button class="btn-secondary" id="btn-copy-reminder" style="margin-top: 0; width: 100%; background-color: var(--secondary-light); color: var(--secondary);">
+            <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+            Sao chép thông báo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: XUẤT FILE (Print & PDF) -->
+    <section class="tab-view" id="view-export">
+      <div class="export-card">
+        <div class="export-icon-box">
+          <i data-lucide="printer" style="width: 32px; height: 32px;"></i>
+        </div>
+        <h2 class="export-title">In mẫu S1a-HKD</h2>
+        <p class="export-desc">Tạo trang in chuẩn A4 ngay trong trình duyệt</p>
+        
+        <div class="export-form-group" style="width: 100%;">
+          <label class="form-label" style="text-align: center; margin-bottom: 6px; display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">CHỌN THÁNG</label>
+          <select class="form-input" id="export-month" style="text-align: center; font-weight: 600; width: 100%;">
+            <option value="2026-01">Tháng 1/2026</option>
+            <option value="2026-02">Tháng 2/2026</option>
+            <option value="2026-03">Tháng 3/2026</option>
+            <option value="2026-04">Tháng 4/2026</option>
+            <option value="2026-05">Tháng 5/2026</option>
+            <option value="2026-06">Tháng 6/2026</option>
+            <option value="2026-07">Tháng 7/2026</option>
+            <option value="2026-08">Tháng 8/2026</option>
+            <option value="2026-09">Tháng 9/2026</option>
+            <option value="2026-10">Tháng 10/2026</option>
+            <option value="2026-11">Tháng 11/2026</option>
+            <option value="2026-12">Tháng 12/2026</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" id="btn-print-view" style="width: 100%; max-width: 300px;">
+          <i data-lucide="printer" style="width: 18px; height: 18px;"></i>
+          Xem & In
+        </button>
+      </div>
+
+
+
+      <!-- Excel Export Section -->
+      <div class="info-guide-card" id="excel-export-card">
+        <h3 class="section-title" style="font-size: 0.85rem; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 12px;">
+          <i data-lucide="file-spreadsheet" style="width: 16px; height: 16px; color: var(--primary)"></i>
+          XUẤT DỮ LIỆU EXCEL (.XLSX)
+        </h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">
+          Chọn xuất báo cáo Excel cho một tháng cụ thể hoặc cả năm tài chính.
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <!-- Export by Month -->
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">XUẤT EXCEL THEO THÁNG</label>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <select class="form-input" id="excel-month-select" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600;"></select>
+              <button class="btn-primary" id="btn-export-excel-month" style="margin-top: 0; width: auto; padding: 10px 16px; white-space: nowrap; font-size: 0.85rem; display: flex; align-items: center; gap: 6px;">
+                <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                Tải file
+              </button>
+            </div>
+          </div>
+          
+          <!-- Export by Year -->
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">XUẤT EXCEL CẢ NĂM</label>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <select class="form-input" id="excel-year-select" style="flex: 1; padding: 10px; font-size: 0.85rem; font-weight: 600;"></select>
+              <button class="btn-primary" id="btn-export-excel-year" style="margin-top: 0; width: auto; padding: 10px 16px; white-space: nowrap; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; background-color: var(--secondary);">
+                <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+                Tải file
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CÀI ĐẶT (Settings) -->
+    <section class="tab-view" id="view-settings">
+      <!-- Business Info Section -->
+      <form class="settings-section-card" id="form-settings">
+        <h3 class="settings-sec-title">
+          <i data-lucide="edit" style="width:18px; height:18px;"></i>
+          THÔNG TIN HỘ KINH DOANH
+        </h3>
+        
+        <div class="form-group">
+          <label class="form-label" for="set-name">TÊN HỘ / CÁ NHÂN KINH DOANH</label>
+          <input type="text" id="set-name" class="form-input" placeholder="Nhập tên...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-address">ĐỊA CHỈ</label>
+          <input type="text" id="set-address" class="form-input" placeholder="Nhập địa chỉ...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-tin">MÃ SỐ THUẾ</label>
+          <input type="text" id="set-tin" class="form-input" placeholder="0123456789">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-location">ĐỊA ĐIỂM KINH DOANH</label>
+          <input type="text" id="set-location" class="form-input" placeholder="Địa điểm KD...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-method">PHƯƠNG PHÁP KÊ KHAI</label>
+          <select id="set-method" class="form-input">
+            <option value="HKD đã hoạt động từ năm trước (kê khai 1 lần: 31/1)">HKD đã hoạt động từ năm trước (kê khai 1 lần: 31/1)</option>
+            <option value="HKD mới thành lập trong năm (kê khai theo quý)">HKD mới thành lập trong năm (kê khai 2 lần/năm)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="margin-top: 10px;">
+          <i data-lucide="save" style="width: 16px; height: 16px;"></i>
+          Lưu thông tin
+        </button>
+      </form>
+
+      <!-- Data Section -->
+      <div class="settings-section-card">
+        <h3 class="settings-sec-title">
+          <i data-lucide="settings" style="width:18px; height:18px;"></i>
+          DỮ LIỆU
+        </h3>
+        
+        <label for="file-import" class="data-box-btn">
+          <div class="data-box-title">
+            <i data-lucide="folder" style="width: 16px; height: 16px; color: var(--primary)"></i>
+            Nhập dữ liệu từ file JSON
+          </div>
+          <div class="data-box-subtitle">Chạm để chọn file sao lưu (.json)</div>
+          <input type="file" id="file-import" accept=".json" style="display: none;">
+        </label>
+
+        <button class="data-box-btn" id="btn-export-json" style="border-style: solid; text-align: left; align-items: flex-start; display: flex; flex-direction: column;">
+          <div class="data-box-title" style="color: var(--text-main)">
+            <i data-lucide="download" style="width: 16px; height: 16px; color: #3b82f6"></i>
+            Xuất file sao lưu (JSON)
+          </div>
+        </button>
+
+        <button class="danger-zone-btn" id="btn-clear-db">
+          <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+          Xóa toàn bộ dữ liệu
+        </button>
+
+        <p class="settings-tip">
+          💡 Dữ liệu tự lưu vào trình duyệt. Xuất JSON định kỳ để sao lưu an toàn.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-list">
+      <i data-lucide="list-todo" class="nav-icon"></i>
+      Danh sách
+    </button>
+    <button class="nav-item" id="nav-calendar">
+      <i data-lucide="calendar-clock" class="nav-icon"></i>
+      Lịch thuế
+    </button>
+    <button class="nav-item" id="nav-export">
+      <i data-lucide="file-down" class="nav-icon"></i>
+      Xuất file
+    </button>
+    <button class="nav-item" id="nav-settings">
+      <i data-lucide="settings" class="nav-icon"></i>
+      Cài đặt
+    </button>
+  </nav>
+
+  <!-- Floating Action Button (FAB) -->
+  <button class="fab-btn" id="fab-add" title="Thêm giao dịch mới">
+    <i data-lucide="plus" style="width: 28px; height: 28px;"></i>
+  </button>
+
+  <!-- Modal: Add Transaction -->
+  <div class="modal-overlay" id="modal-add-txn">
+    <div class="modal-container" style="border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding-top: 12px;">
+      <div class="modal-drag-handle" style="width: 36px; height: 4px; background-color: var(--border-color); border-radius: var(--radius-full); margin: 0 auto 16px auto;"></div>
+      <h3 class="modal-title" style="margin-bottom: 20px; font-family: var(--font-title); font-size: 1.25rem; font-weight: 700; color: var(--text-main);">
+        + Thêm doanh thu
+      </h3>
+      
+      <form id="form-add-txn" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="txn-date">NGÀY</label>
+          <input type="date" id="txn-date" class="form-input" autocomplete="off" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txn-desc">DIỄN GIẢI</label>
+          <input type="text" id="txn-desc" class="form-input" placeholder="Mô tả hàng hóa, dịch vụ cung cấp..." autocomplete="off" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="txn-amount">SỐ TIỀN (VNĐ)</label>
+          <input type="number" id="txn-amount" class="form-input" placeholder="0" min="1" autocomplete="off" required>
+          <div id="txn-amount-preview" style="display: none; margin-top: 6px; font-weight: 600; font-size: 0.9rem; color: #16a34a;"></div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <i data-lucide="save" style="width: 18px; height: 18px;"></i>
+          Lưu giao dịch
+        </button>
+
+        <button type="button" class="btn-secondary" id="btn-txn-cancel" style="background-color: #f1f5f9; color: #000; font-weight: 700; margin-top: 10px;">
+          Hủy
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Print Preview Screen (Overlay) -->
+  <div class="print-preview-overlay" id="print-preview-overlay">
+    <div class="print-header-bar">
+      <button class="print-header-btn" id="btn-do-print">
+        <i data-lucide="printer" style="width: 16px; height: 16px;"></i>
+        In ngay
+      </button>
+      <button class="print-header-btn" id="btn-close-print" style="background-color: hsla(142, 70%, 35%, 0.15); border-color: hsla(142, 70%, 35%, 0.25); color: hsl(142, 70%, 30%);">
+        <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+        Đóng
+      </button>
+    </div>
+
+    <div class="print-document-container">
+      <div class="print-a4-page">
+        <!-- Circular standard document header -->
+        <div class="print-doc-header">
+          <div class="print-doc-header-left">
+            <div><strong>HỘ, CÁ NHÂN KINH DOANH:</strong> <span id="print-hkd-name">...................................................</span></div>
+            <div><strong>Địa chỉ:</strong> <span id="print-hkd-address">...................................................</span></div>
+            <div><strong>Mã số thuế:</strong> <span id="print-hkd-tin">...................................................</span></div>
+          </div>
+          <div class="print-doc-header-right">
+            <span class="print-form-code">Mẫu số S1a-HKD</span>
+            <span class="print-form-desc" style="max-width: 280px; display: inline-block;">(Kèm theo TT 152/2025/TT-BTC<br>ngày 31/12/2025 Bộ trưởng BTC)</span>
+          </div>
+        </div>
+
+        <div class="print-doc-title-block">
+          <h2 class="print-doc-title">SỔ DOANH THU BÁN HÀNG HÓA, DỊCH VỤ</h2>
+          <div class="print-doc-subtitle">Địa điểm kinh doanh: <span id="print-hkd-location">...................................................</span></div>
+          <div class="print-doc-subtitle" id="print-period-title" style="font-weight: bold; margin-top: 4px;">Kỳ kê khai: Tháng 5/2026</div>
+        </div>
+
+        <div class="print-doc-unit">Đơn vị tính: đồng</div>
+
+        <!-- Ledger Print Table -->
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Ngày<br>tháng<br><i>A</i></th>
+              <th style="width: 60%;">Diễn giải<br><i>B</i></th>
+              <th style="width: 25%;">Số tiền<br><i>1</i></th>
+            </tr>
+          </thead>
+          <tbody id="print-table-body">
+            <!-- JS dynamically fills rows here -->
+          </tbody>
+        </table>
+
+        <!-- Signatures section -->
+        <div class="print-doc-signatures">
+          <div class="signature-block">
+            <span class="sig-date" id="print-sig-date">Ngày ........ tháng ........ năm ........</span>
+            <span class="sig-title">NGƯỜI ĐẠI DIỆN HỘ KINH DOANH/CÁ NHÂN KINH DOANH</span>
+            <span class="sig-note">(Ký, ghi rõ họ tên, đóng dấu (nếu có))</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Xác nhận (Custom Confirm Dialog) -->
+  <div class="modal-overlay" id="modal-confirm">
+    <div class="modal-container" style="max-width: 400px; padding: 24px; border-radius: var(--radius-lg); margin-bottom: auto; margin-top: auto;">
+      <div style="background-color: var(--danger-light); width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+        <i data-lucide="alert-triangle" style="width: 28px; height: 28px; color: var(--danger);"></i>
+      </div>
+      <h3 class="modal-title" id="confirm-title" style="margin-bottom: 8px; justify-content: center; text-align: center;">Xác nhận</h3>
+      <p id="confirm-message" style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.5; text-align: center; font-weight: 500;"></p>
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn-secondary" id="btn-confirm-cancel" style="flex: 1; padding: 10px 16px; margin: 0;">Hủy</button>
+        <button class="btn-primary" id="btn-confirm-ok" style="flex: 1; padding: 10px 16px; background-color: var(--danger); border-color: var(--danger); color: white; margin: 0;">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast for Alerts -->
+  <div class="toast" id="toast">
+    <i data-lucide="check-circle" style="width: 16px; height: 16px;"></i>
+    <span>Đã hoàn thành!</span>
+  </div>
+
+  <!-- Custom Context Menu -->
+  <div class="context-menu" id="custom-context-menu">
+    <div class="context-menu-item" id="ctx-edit">
+      <i data-lucide="edit" style="width: 14px; height: 14px; color: var(--primary);"></i>
+      Sửa giao dịch
+    </div>
+    <div class="context-menu-item" id="ctx-duplicate">
+      <i data-lucide="copy" style="width: 14px; height: 14px; color: #3b82f6;"></i>
+      Nhân bản
+    </div>
+    <div class="context-menu-item danger" id="ctx-delete" style="color: var(--danger);">
+      <i data-lucide="trash-2" style="width: 14px; height: 14px; color: var(--danger);"></i>
+      Xóa giao dịch
+    </div>
+  </div>
+
+  <!-- Drag and Drop File Overlay -->
+  <div class="drag-drop-overlay" id="drag-drop-overlay">
+    <div class="drag-drop-box">
+      <i data-lucide="folder-up" style="width: 48px; height: 48px; stroke-width: 1.5; color: #fff;"></i>
+      <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; margin-top: 10px;">Thả file JSON vào đây</h3>
+      <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 4px;">Để tự động nhập và khôi phục dữ liệu sổ sách doanh thu</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js?v=1.2"></script>
+</body>
+</html>
