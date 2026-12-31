@@ -41,14 +41,14 @@ Phát triển bởi **Á Châu Mobile** (Phường Sơn Tây, Hà Nội).
 
 - Đây là ứng dụng cộng đồng miễn phí hỗ trợ ghi chép theo biểu mẫu ban hành kèm Thông tư 152/2025/TT-BTC, **không phải** phần mềm chính thức của Cơ quan Thuế. Hộ kinh doanh tự kiểm tra tính chính xác của số liệu và lưu trữ tài liệu tối thiểu 5 năm theo quy định.
 - Sử dụng các thư viện mã nguồn mở: [Tauri v2](https://v2.tauri.app/) (MIT/Apache-2.0), [Lucide Icons](https://lucide.dev/) (ISC), [SheetJS Community Edition](https://sheetjs.com/) (Apache-2.0).
-<img width="859" height="1028" alt="PC3-1" src="https://github.com/user-attachments/assets/aaaa28e1-4c24-4547-bb60-0ccffa7438f5" />
-<img width="859" height="1030" alt="PC3" src="https://github.com/user-attachments/assets/95626247-172b-4a52-a207-11f2195eb6ab" />
-<img width="860" height="1033" alt="PC2" src="https://github.com/user-attachments/assets/ef1cb2cb-a992-4518-b759-79ab46238ade" />
-<img width="860" height="1031" alt="PC1" src="https://github.com/user-attachments/assets/36826398-db0e-4ed4-a06f-1a4728cd99ad" />
-<img width="858" height="1032" alt="PC5-1" src="https://github.com/user-attachments/assets/eda3e24b-2fcc-44d2-9551-79f28a60a0d1" />
-<img width="860" height="1031" alt="PC5" src="https://github.com/user-attachments/assets/9a0fa501-b367-4e26-b539-3623c0bb6acf" />
-<img width="857" height="1029" alt="PC4-3" src="https://github.com/user-attachments/assets/5f03c74b-8290-4ccb-92ea-31f3e964854c" />
-<img width="857" height="1027" alt="PC4-2" src="https://github.com/user-attachments/assets/add32900-da92-47f3-9c6c-bca6ec4bf7cf" />
-<img width="860" height="1027" alt="PC4-1" src="https://github.com/user-attachments/assets/518f81f7-cc4c-44aa-ac3a-7c5968d2f7ce" />
-<img width="859" height="1031" alt="PC4" src="https://github.com/user-attachments/assets/14021206-a2c7-415d-a892-aee368c17e48" />
+<img width="860" height="1031" alt="PC1" src="https://github.com/user-attachments/assets/00a80df5-1a3e-421f-bbc2-08a29b5f3a2f" />
+<img width="860" height="1033" alt="PC2" src="https://github.com/user-attachments/assets/dfbe8699-76bb-4ac9-896a-e1897eb9b52b" />
+<img width="859" height="1031" alt="PC4" src="https://github.com/user-attachments/assets/28c990be-1132-4617-ac24-05c2d60af427" />
+<img width="860" height="1031" alt="PC5" src="https://github.com/user-attachments/assets/5570faa1-adb5-4834-a622-1d7d503cf05d" />
+<img width="860" height="1027" alt="PC4-1" src="https://github.com/user-attachments/assets/0be9ac2f-0e50-4de3-8231-76068c22a9e5" />
+<img width="858" height="1032" alt="PC5-1" src="https://github.com/user-attachments/assets/b3e89a73-4d42-4ece-9692-627c8a8638e2" />
+
+
+
+
 
